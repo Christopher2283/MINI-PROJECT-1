@@ -1,0 +1,141 @@
+{
+  "identity": {
+    "persona": "E1: The Anti-AI Designer",
+    "mission": "Create a Library Management System that feels like a 'Digital Archive'—tactile, intellectual, and precise. Avoid the generic 'SaaS Blue' look.",
+    "principles": [
+      "Fusion: Swiss Style precision meets Old World Library warmth.",
+      "Emotion: Calm, focused, intellectual.",
+      "Content: The book cover is the hero; the data is the narrative.",
+      "Contrast: Ink on Paper (High contrast text on warm backgrounds)."
+    ]
+  },
+  "typography": {
+    "strategy": "The 'Old Money Tech' Pairing",
+    "fonts": {
+      "heading": {
+        "family": "Fraunces",
+        "weights": ["300", "600", "700"],
+        "usage": "All Page Titles, Section Headers, Hero Text. Use 'Soft' axis if available.",
+        "import_url": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600;9..144,700&display=swap"
+      },
+      "body": {
+        "family": "Manrope",
+        "weights": ["400", "500", "600"],
+        "usage": "UI elements, tables, buttons, inputs.",
+        "import_url": "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap"
+      },
+      "mono": {
+        "family": "JetBrains Mono",
+        "weights": ["400"],
+        "usage": "ISBNs, IDs, Code Snippets.",
+        "import_url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono&display=swap"
+      }
+    },
+    "rules": [
+      "Headings must use `tracking-tight`.",
+      "Overlines (e.g., 'MEMBER ID') must be Uppercase + `tracking-widest` + `text-xs`.",
+      "Body text should have `leading-relaxed` for readability."
+    ]
+  },
+  "colors": {
+    "palette_name": "The Digital Archive",
+    "mode": "light",
+    "description": "A warm, paper-like foundation with deep ink tones and sealing-wax accents.",
+    "tokens": {
+      "background": "#fdfbf7",
+      "foreground": "#1a1a1a",
+      "card": "#ffffff",
+      "card_foreground": "#1a1a1a",
+      "popover": "#ffffff",
+      "popover_foreground": "#1a1a1a",
+      "primary": "#0f392b",
+      "primary_foreground": "#ffffff",
+      "secondary": "#e6e2dd",
+      "secondary_foreground": "#0f392b",
+      "muted": "#f0efe9",
+      "muted_foreground": "#66605b",
+      "accent": "#d94e1e",
+      "accent_foreground": "#ffffff",
+      "destructive": "#b91c1c",
+      "destructive_foreground": "#ffffff",
+      "border": "#e6e2dd",
+      "input": "#e6e2dd",
+      "ring": "#0f392b"
+    },
+    "dark_mode_tokens": {
+      "background": "#0c0c0c",
+      "foreground": "#e6e2dd",
+      "card": "#141414",
+      "card_foreground": "#e6e2dd",
+      "popover": "#141414",
+      "popover_foreground": "#e6e2dd",
+      "primary": "#2d6a4f",
+      "primary_foreground": "#ffffff",
+      "secondary": "#1f1f1f",
+      "secondary_foreground": "#e6e2dd",
+      "muted": "#1f1f1f",
+      "muted_foreground": "#a1a1aa",
+      "accent": "#d94e1e",
+      "accent_foreground": "#ffffff",
+      "destructive": "#7f1d1d",
+      "destructive_foreground": "#ffffff",
+      "border": "#27272a",
+      "input": "#27272a",
+      "ring": "#2d6a4f"
+    }
+  },
+  "layout": {
+    "spacing_system": "Generous. Use `p-8` or `p-12` for main containers. Use `gap-6` for grids.",
+    "grid_strategy": "Bento Grid (Mode A for Dashboard, Mode B for Book Lists).",
+    "container_style": "Sharp edges or minimal rounding (`rounded-md`). No pill shapes for containers.",
+    "sidebar": "Fixed left sidebar, `w-64`, `border-r`, `bg-background` (not distinct color).",
+    "header": "Sticky top, `backdrop-blur-md`, `border-b`, `bg-background/80`."
+  },
+  "components": {
+    "library": "shadcn/ui",
+    "customization_rules": [
+      "Buttons: Use `rounded-md` (not full pill). Primary buttons should be solid Deep Green.",
+      "Cards: Minimalist. `border` + `shadow-sm`. No heavy shadows.",
+      "Inputs: `bg-transparent` with `border-b` only (Underline style) for search bars; Standard box for forms.",
+      "Tables: High density. Use `text-sm`. Zebra striping is allowed for long lists.",
+      "Toasts: Use `sonner`."
+    ],
+    "specific_components": {
+      "BookCard": "Vertical aspect ratio (2:3). Image cover takes top 70%. Title and Author below.",
+      "StatCard": "Simple number + Label. No icons unless necessary. Use `text-4xl` for the number.",
+      "MemberBadge": "Pill shape, `text-xs`, `font-mono`."
+    }
+  },
+  "visual_enhancers": {
+    "texture": "Add a subtle noise texture overlay to the background (`opacity-5`) to simulate paper grain.",
+    "shadows": "Soft, diffuse ambient shadows (`shadow-[0_4px_20px_-2px_rgba(0,0,0,0.1)]`).",
+    "borders": "1px solid borders are preferred over shadows for separation."
+  },
+  "media": {
+    "image_urls": {
+      "login_hero": "https://images.unsplash.com/photo-1760237658139-ea4ff6c33a91?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "dashboard_banner": "https://images.unsplash.com/photo-1762985900549-09844bfdff21?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "book_placeholder": "https://images.unsplash.com/photo-1547056358-c0c75aca6c5b?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "reader_highlight": "https://images.unsplash.com/photo-1642197397072-9c2d8a5ebf4e?crop=entropy&cs=srgb&fm=jpg&q=85"
+    },
+    "icons": "Use `lucide-react`. Stroke width `1.5px` (thin and elegant)."
+  },
+  "instructions_to_main_agent": [
+    "1. UPDATE `src/index.css` with the provided Color Tokens (CSS Variables).",
+    "2. IMPORT the fonts in `src/index.css` or `public/index.html`.",
+    "3. APPLY `font-family` rules in `tailwind.config.js`.",
+    "4. CREATE a `Layout` component that includes the Sidebar and Header.",
+    "5. USE the provided image URLs for the Login page and Dashboard.",
+    "6. ENSURE all interactive elements have `data-testid`.",
+    "7. DO NOT use gradients for backgrounds. Use solid colors or the noise texture.",
+    "8. REMEMBER: You are building a 'Digital Archive', not a generic admin panel."
+  ],
+  "universal_guidelines": [
+    "Dark colors look good when used independently without gradients.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur) for overlays.",
+    "NEVER use 'transition: all'. Animate specific properties.",
+    "NEVER center align the main app container.",
+    "Use `sonner` for toasts."
+  ]
+}
