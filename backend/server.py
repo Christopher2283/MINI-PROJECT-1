@@ -450,6 +450,9 @@ async def get_dashboard_stats(current_user: dict = Depends(require_admin)):
     
     for transaction in all_borrowed:
         due_date = datetime.fromisoformat(transaction["due_date"])
+        # Ensure due_date is timezone-aware
+        if due_date.tzinfo is None:
+            due_date = due_date.replace(tzinfo=timezone.utc)
         if now > due_date:
             overdue_count += 1
     
