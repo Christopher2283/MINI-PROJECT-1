@@ -428,6 +428,9 @@ async def get_transactions(status: Optional[str] = None, current_user: dict = De
     for transaction in transactions:
         if transaction["status"] == "borrowed":
             due_date = datetime.fromisoformat(transaction["due_date"])
+            # Ensure due_date is timezone-aware
+            if due_date.tzinfo is None:
+                due_date = due_date.replace(tzinfo=timezone.utc)
             if now > due_date:
                 transaction["status"] = "overdue"
     
