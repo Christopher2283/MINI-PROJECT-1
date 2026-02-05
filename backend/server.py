@@ -374,6 +374,9 @@ async def return_book(return_data: TransactionReturn, current_user: dict = Depen
     # Calculate fine
     return_date = datetime.now(timezone.utc)
     due_date = datetime.fromisoformat(transaction["due_date"])
+    # Ensure due_date is timezone-aware
+    if due_date.tzinfo is None:
+        due_date = due_date.replace(tzinfo=timezone.utc)
     fine = 0.0
     
     if return_date > due_date:
